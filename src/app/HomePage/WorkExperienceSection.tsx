@@ -1,16 +1,15 @@
 import { CardContainer, CardHeader } from "@/components/Card"
 import React, { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useInView } from "motion/react"
+import { AnimatePresence, motion } from "motion/react"
 import classnames from "classnames"
-import { BiBriefcase, BiCodeAlt, BiSolidStar } from "react-icons/bi"
 import {
   FaAngleRight,
   FaBriefcase,
   FaLaptop,
   FaLaptopCode,
+  FaWrench,
 } from "react-icons/fa"
 import { RxCross2 } from "react-icons/rx"
-import { animate, stagger } from "motion"
 
 const experienceList = [
   {
@@ -187,6 +186,7 @@ const WorkExperienceItem = ({
   selectItem,
   responsibilities,
   location,
+  index,
   dates,
   isOpen = false,
   className = "",
@@ -194,6 +194,7 @@ const WorkExperienceItem = ({
   selectItem: (arg: string | null) => void
   isOpen?: boolean
   className?: string
+  index: number
 }) => {
   const handleShowMore = () => (isOpen ? selectItem(null) : selectItem(id))
   const [showDetails, setShowDetails] = useState(false)
@@ -212,7 +213,7 @@ const WorkExperienceItem = ({
       className={classnames(
         "max-sm:w-11/12 flex-1 cursor-pointer z-1",
         isOpen
-          ? "-translate-y-2/4 -translate-x-2/4 fixed top-2/4 left-2/4 cursor-default z-modal md:w-[500px]"
+          ? "-translate-y-1/2 -translate-x-2/4 fixed top-1/2 left-1/2 cursor-default z-modal md:w-[500px]"
           : "min-w-fit",
         className
       )}
@@ -226,17 +227,17 @@ const WorkExperienceItem = ({
         style={{
           transition: "border 0.3s ease, box-shadow 0.2s ease",
         }}
-        className={`flex flex-col gap-2 items-start justify-center p-4 rounded-lg flex-1 w-full border ${
+        className={`flex flex-col gap-2 items-start justify-center p-4  flex-1 w-full border ${
           isOpen
-            ? "p-8 bg-zinc-100 sm:w-fit border-zinc-200 shadow-lg"
-            : "border-zinc-200 bg-zinc-100 hover:border-zinc-400 h-full [box-shadow:0px_3px_0px] text-zinc-200 hover:text-zinc-400 hover:[box-shadow:0px_5px_0px]"
+            ? "p-8 sm:w-fit shadow-2xl border-slate-500 bg-slate-100 border-2"
+            : "border-slate-500 h-full text-slate-500 neo-brutal-sm bg-slate-100"
         }`}
       >
         <motion.div className="flex gap-2 justify-start items-center" layout>
           <motion.img
             layout
             src={logo}
-            className="w-7 h-7 aspect-square rounded-md border border-zinc-200"
+            className="w-7 h-7 aspect-square border border-slate-500"
           />
           <motion.h2 className="text-md  text-zinc-900 text-left" layout>
             {company}
@@ -321,16 +322,16 @@ const WorkExperienceSection = () => {
   ) as (typeof experienceList)[0]
 
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: 1, once: true })
+  // const inView = useInView(ref, { amount: 1, once: true })
 
-  useEffect(() => {
-    if (inView)
-      animate(
-        ".work-experience-item",
-        { y: [10, 0], opacity: [0, 1] },
-        { delay: stagger(0.12) }
-      )
-  }, [inView])
+  // useEffect(() => {
+  //   if (inView)
+  //     animate(
+  //       ".work-experience-item",
+  //       { y: [10, 0], opacity: [0, 1] },
+  //       { delay: stagger(0.12) }
+  //     )
+  // }, [inView])
 
   return (
     <CardContainer
@@ -339,35 +340,39 @@ const WorkExperienceSection = () => {
         duration: 2,
         delay: 3,
       }}
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{
         opacity: 1,
+        y: 0,
       }}
       className={
-        "sm:w-2/4 w-full flex-1 flex-col w-autoflex-wrap items-center justify-start relative max-h-fit min-w-[280px] sm:min-w-[500px]"
+        "sm:w-2/4 w-full flex-1 flex-col flex-wrap items-center justify-start max-h-fit min-w-[280px] sm:min-w-[500px] p-0 !pb-6"
       }
     >
       {/* <CardHeader className="mb-3">Work Experience</CardHeader>
        */}
 
-      <CardContainer className="flex w-full mx-auto max-w-[600px]">
-        <CardHeader className="m-auto flex items-center justify-center gap-3 py-2 rounded-xl w-fit text-center mx-auto text-zinc-900 text-xl font-medium">
+      <div className="flex w-full">
+        <CardHeader className="m-auto flex items-center justify-center gap-3 rounded-xl w-full text-center mx-auto text-zinc-900 py-8">
           <span className="text-zinc-900">
-            <FaLaptop size={20} />
+            <FaWrench size={20} />
           </span>
-          <span className="text-zinc-900 drop-shadow-lg">Work Experience</span>
+          <span className="text-zinc-900 drop-shadow-lg py-2">
+            Work Experience
+          </span>
         </CardHeader>
-      </CardContainer>
+      </div>
       <div
-        className="flex flex-wrap gap-4 justify-center w-auto mt-5 max-w-[600px] rounded-xl"
+        className="flex flex-wrap gap-3 justify-center w-auto max-w-[600px] rounded-xl mb-6"
         ref={ref}
       >
         {items
           .filter((item) => item.id !== selected)
-          .map((item) => (
+          .map((item, i) => (
             <WorkExperienceItem
+              index={i}
               {...item}
-              className={`work-experience-item ${inView ? "" : "opacity-0"}`}
+              className={`work-experience-item`}
               isOpen={selected === item.id}
               key={item.id}
               selectItem={setSelected}
@@ -382,6 +387,7 @@ const WorkExperienceSection = () => {
       <AnimatePresence>
         {selected && (
           <WorkExperienceItem
+            index={0}
             isOpen
             {...selectedItem}
             selectItem={setSelected}

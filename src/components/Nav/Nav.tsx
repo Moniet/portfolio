@@ -14,7 +14,7 @@ const Link = ({ href, children }: { href: string; children: ReactNode }) => {
   return (
     <a
       href={href}
-      className="text-zinc-400 hover:text-zinc-600  tracking-widest text-sm sm:text-md px-4 border-dashed"
+      className="text-zinc-600 hover:text-zinc-800 border-zinc-600 tracking-widest text-sm sm:text-md px-4 border-dashed"
     >
       {children}
     </a>
@@ -27,7 +27,7 @@ const Nav = () => {
       className="w-full sticky top-0 left-0 max-w-[900px] block mx-auto -z-1"
       style={{ zIndex: 0 }}
     >
-      <nav className="h-full flex flex-col sm:flex-row gap-4 items-center w-full rounded-lg  py-8 px-4 text-neutral-400 justify-between">
+      <nav className="h-full flex flex-col sm:flex-row gap-4 items-center w-full rounded-lg  py-8 px-4 text-slate-900 justify-between">
         <div className="text-2xl font-bold">
           <h1
             className="tracking-wider text-zinc-900"
@@ -36,7 +36,7 @@ const Nav = () => {
             Moniet Sawhney
           </h1>
         </div>
-        <div className="flex divide-x items-center">
+        <div className="flex divide-x items-center text-slate-900">
           <Link href="https://github.com/moniet">
             <FaGithub className="size-4 pointer-events-none" />
           </Link>

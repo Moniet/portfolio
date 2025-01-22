@@ -20,9 +20,9 @@ const CardContainer = ({
   return (
     <motion.div
       className={classnames(
-        `outline-1 outline bg-zinc-50
-         outline-zinc-200 p-6 rounded-md  flex transition-shadow duration-500`,
-        neoBrutalBorders ? "text-zinc-200 [box-shadow:5px_5px_0px]" : "",
+        `bg-slate-50 backdrop-blur-sm outline 
+         outline-zinc-800 p-6 flex transition-shadow duration-500`,
+        neoBrutalBorders ? "" : "",
         className
       )}
       {...rest}

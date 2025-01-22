@@ -87,7 +87,7 @@ const CircleCursor = ({
             y: mouseY,
             scale: isHovering ? hoverScale : 1,
             transitionDuration: `${delay}s`,
-            transformOrigin: "center center",
+            transformOrigin: "0px 0px",
             opacity: isHovering ? opacityOnHover : opacity,
           } as any
         }

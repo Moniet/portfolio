@@ -18,10 +18,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className}  text-zinc-800 bg-[#fff]`}>
+      <body className={`${inter.className}  text-zinc-800 bg-blue-50 `}>
         <div className="mx-auto w-full max-w-[900px] pb-[80px]">
           <Nav />
-          <div className="w-full h-full z-5 relative block">{children}</div>
+          {children}
         </div>
       </body>
     </html>

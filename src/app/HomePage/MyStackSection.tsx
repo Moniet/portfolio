@@ -107,7 +107,7 @@ const StackItem = ({ Icon, color, label, delay }: StackProps) => {
         delay,
         duration: 0.5,
       }}
-      className="px-4 py-3 rounded-md items-center  justify-center gap-1 bg-zinc-100 text-zinc-700 font-medium inline-flex flex-1 border-b-2  border-zinc-200"
+      className="px-4 py-3 items-center justify-center   text-zinc-700 font-medium inline-flex flex-1 border border-zinc-900"
     >
       <Icon className="size-[30px] min-w-[30px]" style={{ color }} />
       <span className="text-xs tracking-widest whitespace-nowrap">{label}</span>
@@ -117,19 +117,31 @@ const StackItem = ({ Icon, color, label, delay }: StackProps) => {
 
 const MyStackSection = () => {
   return (
-    <div className="flex flex-col flex-1 gap-5">
-      <CardContainer className="flex">
-        <CardHeader className="m-auto flex items-center justify-center gap-3 py-2 rounded-xl w-fit text-center mx-auto text-zinc-900 text-xl font-medium">
+    <div className="flex flex-col flex-1">
+      <CardContainer
+        className="flex"
+        animate={{
+          opacity: 1,
+          x: 0,
+          transition: { duration: 1, delay: 0.5 },
+        }}
+        initial={{ x: 20, opacity: 0 }}
+      >
+        <CardHeader className="m-auto flex items-center justify-center gap-3 py-2 rounded-xl w-fit text-center mx-auto text-zinc-900">
           <span className="text-zinc-900">
-            <BiCodeAlt size={25} />
+            <BiCode size={25} />
           </span>
           <span className="text-zinc-900 drop-shadow-lg">my tech stack</span>
         </CardHeader>
       </CardContainer>
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
+        initial={{ opacity: 0, y: 20, x: 0 }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          x: 0,
+          transition: { duration: 1, delay: 1 },
+        }}
         className="flex-1"
       >
         <CardContainer className="min-w-fit w-full flex-col flex-auto items-center justify-center h-full min-h-full max-h-fit">

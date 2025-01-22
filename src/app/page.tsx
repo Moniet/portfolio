@@ -16,26 +16,36 @@ import CircleCursor from "@/components/CustomCursor"
 import HomePageSkeleton from "./HomePage/HomePageSkeleton"
 import Testimonials from "@/components/Testimonials"
 import { ReactLenis } from "lenis/react"
+import ParallaxItem from "./HomePage/ParallaxItem"
+import classNames from "classnames"
+import Memphis from "./Memphis"
 
 export default function Home() {
   return (
-    <ReactLenis root>
-      <main>
-        <AnimatePresence>
-          <HomePageSkeleton />
-        </AnimatePresence>
-        <div className="flex min-h-screen w-full justify-start px-4 gap-6 flex-wrap mx-auto z-1">
-          <div className="flex max-md:flex-col gap-6">
-            <AboutMeSection />
-            <MyStackSection />
+    <>
+      <ReactLenis root className="max-w-screen overflow-x-hidden">
+        <main>
+          <AnimatePresence>
+            <HomePageSkeleton />
+          </AnimatePresence>
+          <div className="flex min-h-screen w-full justify-start px-4 flex-wrap mx-auto z-1 p-1">
+            <div className="flex max-md:flex-col">
+              <AboutMeSection />
+              <MyStackSection />
+            </div>
+            <WorkExperienceSection />
+            <MyWorkSection />
+            <Testimonials />
           </div>
-          <WorkExperienceSection />
-          <MyWorkSection />
-          <Testimonials />
-        </div>
+        </main>
 
-        <CircleCursor bgColor="rgba(0, 0, 255, 0.789)" delay={0.4} />
-      </main>
-    </ReactLenis>
+        <CircleCursor
+          bgColor="rgba(0, 55, 255, 0.5)"
+          delay={0.4}
+          borderColor="transparent"
+        />
+      </ReactLenis>
+      <Memphis />
+    </>
   )
 }

@@ -2,6 +2,8 @@ import { CardContainer, CardHeader } from "@/components/Card"
 import React, { useState } from "react"
 import { motion } from "motion/react"
 import Image from "next/image"
+import { BiCodeAlt, BiSolidPaint } from "react-icons/bi"
+import { FaCodeBranch, FaFileImage, FaPaintBrush } from "react-icons/fa"
 
 const projects = [
   {
@@ -48,13 +50,16 @@ type WorkItem = (typeof projects)[0]
 
 const WorkItem = ({ banner, title, summary, url }: WorkItem) => {
   return (
-    <a href={url} className="w-full mx-auto sticky top-10 left-0 max-w-[500px]">
+    <a
+      href={url}
+      className="w-full mx-auto sticky top-8 left-0 max-w-[600px] neo-brutal-sm"
+    >
       <div
-        className="flex flex-col border border-zinc-200 rounded-xl overflow-hidden bg-zinc-50 border-b-4 hover:border-zinc-400"
+        className="flex flex-col border border-zinc-900 overflow-hidden bg-zinc-100 hover:border-zinc-400 "
         style={{ transition: "border-color 0.3s ease" }}
       >
         <div className="p-4">
-          <div className="rounded-md overflow-hidden w-full h-auto sm:h-[250px] border border-zinc-200">
+          <div className="overflow-hidden w-full h-auto sm:h-[250px] border border-zinc-900 -mb-[1px]">
             <Image
               alt={`Visual for ${title} project : ${summary}`}
               width={1920}
@@ -79,13 +84,29 @@ const MyWorkSection = () => {
   return (
     <CardContainer
       layout
-      className="flex-col flex-1 flex-wrap gap-4 min-w-[300px] sm:min-w-[500px]"
+      className="flex-col flex-1 flex-wrap min-w-[300px] sm:min-w-[500px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 3.2, duration: 1 } }}
     >
-      <CardHeader className="mb-5 mt-2">Notable Projects</CardHeader>
       <motion.div
-        className="gap-4 flex-1 flex flex-col place-items-center"
+        className="flex w-full py-8 mx-auto mb-5 px-5 max-w-[500px]"
+        animate={{
+          opacity: 1,
+          y: 0,
+          transition: { duration: 1, delay: 0.5 },
+          filter: "blur(0px)",
+        }}
+        initial={{ y: 20, opacity: 0, filter: "blur(10px)" }}
+      >
+        <CardHeader className="m-auto flex items-center max-w-[500px] justify-center gap-3 text-center mx-auto text-zinc-900  font-medium w-full">
+          <span className="text-zinc-900">
+            <FaCodeBranch size={20} />
+          </span>
+          <span className="text-zinc-900 drop-shadow-lg">Notable Projects</span>
+        </CardHeader>
+      </motion.div>
+      <motion.div
+        className="flex-1 flex flex-col place-items-center gap-4 mb-10"
         layout
       >
         {projects.map((item, i) => (
