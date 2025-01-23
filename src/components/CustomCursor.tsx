@@ -79,7 +79,7 @@ const CircleCursor = ({
   return createPortal(
     <>
       <motion.div
-        className="fixed top-0 left-0 z-cursor pointer-events-none w-fit h-fit min-w-[20px] min-h-[20px] origin-center ease-out "
+        className="fixed top-0 left-0 z-cursor pointer-events-none w-fit h-fit min-w-[20px] min-h-[20px] origin-center ease-out max-lg:hidden"
         style={
           {
             // filter: "subtract(100%)",
