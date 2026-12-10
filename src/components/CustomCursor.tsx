@@ -126,7 +126,7 @@ const CircleCursor = ({
           animate={{
             scale: isVisible ? targetScale : 0,
             opacity: !isVisible ? 0 : isHovering ? opacityOnHover : opacity,
-          }}
+        }}
           transition={scaleSpring}
           style={{
             width: size,

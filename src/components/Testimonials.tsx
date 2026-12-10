@@ -72,24 +72,24 @@ const TestimonialGrid = () => {
               “
             </span>
             <p className="text-xs sm:text-sm leading-relaxed text-zinc-900 max-w-prose">
-              {item.quote}
+              {item!.quote}
             </p>
           </div>
 
           <div className="flex gap-3 mt-5 pt-4 w-full items-center border-t-2 border-dashed border-zinc-300">
             <div className="size-10 shrink-0 border-2 border-zinc-900 bg-zinc-800 shadow-[2px_2px_0px_#18181b] overflow-hidden">
               <img
-                src={item.avatar}
-                alt={item.name}
+                src={item!.avatar}
+                alt={item!.name}
                 className="size-full object-cover"
               />
             </div>
             <div className="min-w-0">
               <p className="font-display font-bold text-sm text-zinc-900 leading-tight">
-                {item.name}
+                {item!.name}
               </p>
               <p className="font-mono text-[11px] text-zinc-600 leading-snug mt-0.5">
-                {item.role}
+                {item!.role}
               </p>
             </div>
           </div>
