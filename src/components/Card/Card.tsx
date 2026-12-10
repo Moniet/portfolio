@@ -62,7 +62,7 @@ const Card = ({ children }: Props) => {
             // maxWidth: showGhost ? width : "none",
           }}
           initial={false}
-          className="border-1 border-neutral-800 outline-2 outline outline-neutral-900 p-4 rounded-md bg-zinc-800 w-full h-full"
+          className="p-4 rounded-md bg-zinc-800 w-full h-full"
         >
           {children}
         </motion.div>

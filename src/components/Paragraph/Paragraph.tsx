@@ -10,8 +10,8 @@ const Paragraph = ({ className, children }: Props) => {
   return (
     <p
       className={classnames(
-        "text-sm sm:text-md text-zinc-900 tracking-wider leading-7 ",
-        className
+        "text-sm sm:text-md text-zinc-900 tracking-wide leading-6 ",
+        className,
       )}
     >
       {children}

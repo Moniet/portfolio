@@ -1,26 +1,39 @@
 import { CardContainer, CardHeader } from "@/components/Card"
-import React, { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
-import classnames from "classnames"
-import {
-  FaAngleRight,
-  FaBriefcase,
-  FaLaptop,
-  FaLaptopCode,
-  FaWrench,
-} from "react-icons/fa"
+import React, { useEffect, useState } from "react"
+import { AnimatePresence, LayoutGroup, motion } from "motion/react"
+import { FaAngleRight, FaWrench } from "react-icons/fa"
+import { FiArrowUpRight } from "react-icons/fi"
 import { RxCross2 } from "react-icons/rx"
 
 const experienceList = [
   {
+    id: "DesignPop",
+    role: "Founder & Lead Software Engineer",
+    location: "",
+    company: "DesignPop",
+    logo: "/dp-logo.png",
+    dates: {
+      from: "2024-11-01",
+      to: "Present",
+    },
+    responsibilities: [
+      "Helping early-stage founders bring their ideas to life as a full-stack engineer. Taking the idea from wireframe to fully-developed, production ready app.",
+      // "Working with thcan e UX to spec-out designs and usign React and Tailwind to build UIs.",
+      "Deployments and backend development using Node.js, Hono.js AWS, and Cloudflare.",
+      "Fine-tuning small language models with Fireworks domain-specific knowledge to match frontier output at a fraction of the cost.",
+      "Building complex agentic orchestration using AI SDK, RAG, and custom harnesses for MVPs.",
+    ],
+    summary: "",
+  },
+  {
     id: "instaapply",
-    role: "Founder & Full-Stack Developer",
+    role: "Founding Engineer",
     location: "",
     company: "InstaApply",
     logo: "/instaapply-logo.png",
     dates: {
       from: "2023-11-01",
-      to: "Present",
+      to: "2024-11-01",
     },
     responsibilities: [
       "Lead full-stack development & maintenance of chrome extension and website, achieving 100% uptime",
@@ -141,175 +154,227 @@ const formatDate = (date: string) =>
         year: "numeric",
       }).format(new Date(date))
 
+const cardSpring = {
+  type: "spring" as const,
+  stiffness: 360,
+  damping: 32,
+  mass: 0.9,
+}
+
 const Overlay = ({ onClick }: { onClick: () => void }) => {
   return (
     <motion.div
       onClick={onClick}
-      className="z-modal"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: "rgba(55,55,55,0.5)",
-      }}
+      className="fixed inset-0 z-modal bg-zinc-900/45 backdrop-blur-[2px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-    ></motion.div>
+      transition={{ duration: 0.2, ease: "easeOut" }}
+    />
   )
 }
 
-// ... (formatDate function remains the same)
+type ExperienceItem = (typeof experienceList)[0]
 
-const fadeIn = {
-  hidden: {
-    y: 10,
-    opacity: 0,
-  },
-  enter: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      duration: 2,
-    },
-  },
-}
-
-const WorkExperienceItem = ({
-  company,
-  role,
+const CardHeaderContent = ({
   id,
   logo,
-  selectItem,
-  responsibilities,
+  company,
   location,
-  index,
+  role,
   dates,
-  isOpen = false,
-  className = "",
-}: (typeof experienceList)[0] & {
-  selectItem: (arg: string | null) => void
-  isOpen?: boolean
-  className?: string
-  index: number
-}) => {
-  const handleShowMore = () => (isOpen ? selectItem(null) : selectItem(id))
-  const [showDetails, setShowDetails] = useState(false)
-
-  useEffect(() => {
-    if (isOpen) {
-      setShowDetails(true)
-    } else {
-      setShowDetails(false)
-    }
-  }, [isOpen])
+  shared = true,
+  isModal = false,
+}: Pick<
+  ExperienceItem,
+  "id" | "logo" | "company" | "location" | "role" | "dates"
+> & { shared?: boolean; isModal?: boolean }) => {
+  const layoutProps = shared ? { layout: "position" as const } : {}
 
   return (
-    <motion.div
-      onClick={() => (isOpen ? null : handleShowMore())}
-      className={classnames(
-        "max-sm:w-11/12 flex-1 cursor-pointer z-1",
-        isOpen
-          ? "-translate-y-1/2 -translate-x-2/4 fixed top-1/2 left-1/2 cursor-default z-modal md:w-[500px]"
-          : "min-w-fit",
-        className
-      )}
-    >
-      <motion.div
-        layoutId={id}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, translateY: isOpen ? "-50%" : "0%" }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5, type: "spring" }}
-        style={{
-          transition: "border 0.3s ease, box-shadow 0.2s ease",
-        }}
-        className={`flex flex-col gap-2 items-start justify-center p-4  flex-1 w-full border ${
-          isOpen
-            ? "p-8 sm:w-fit shadow-2xl border-slate-500 bg-slate-100 border-2"
-            : "border-slate-500 h-full text-slate-500 neo-brutal-sm bg-slate-100"
-        }`}
-      >
-        <motion.div className="flex gap-2 justify-start items-center" layout>
-          <motion.img
-            layout
-            src={logo}
-            className="w-7 h-7 aspect-square border border-slate-500"
-          />
-          <motion.h2 className="text-md  text-zinc-900 text-left" layout>
-            {company}
-            <small className="text-[0.7rem] backdrop:before: text-zinc-900 block leading-[1.75]">
-              {location}
-            </small>
-          </motion.h2>
-        </motion.div>
-        <motion.p
-          layout
-          className="text-[0.8rem] text-zinc-900 tracking-wider leading-0 whitespace-nowrap overflow-visible"
+    <>
+      <div className="w-full flex items-start justify-between gap-2">
+        <motion.div
+          {...layoutProps}
+          layoutId={shared ? `work-header-${id}` : undefined}
+          transition={cardSpring}
+          className="flex gap-2.5 justify-start items-center min-w-0"
         >
-          {role}
-        </motion.p>
-        <motion.p
-          layout
-          className="text-[0.8rem] text-zinc-900 tracking-wider -mt-2"
-        >
-          {formatDate(dates.from)} - {formatDate(dates.to)}
-        </motion.p>
-
-        <AnimatePresence>
-          {isOpen && showDetails && (
-            <motion.div
-              layout
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
-              className="pt-2 mt-4 border-t-2  border-dotted border-zinc-400"
-            >
-              <motion.div className="text-lg font-medium text-zinc-900 tracking-wider mt-4">
-                Responsibilities
-              </motion.div>
-              <motion.ul layout className="mb-4 gap-3">
-                {responsibilities.map((text, i) => {
-                  return (
-                    <motion.li
-                      key={i}
-                      className="text-zinc-900 font-light tracking-wider sm:text-sm text-[0.75rem] mt-2 mb-1 max-w-prose bullet flex items-start"
-                    >
-                      <span className="inline-block text-yellow-600 mr-2 sm:mt-[5px] mt-[3px]">
-                        <FaAngleRight size={10} />
-                      </span>
-                      <p className="whitespace-pre-line">{text}</p>
-                    </motion.li>
-                  )
-                })}
-              </motion.ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {isOpen && (
-          <motion.button
-            aria-label="Exit detail view"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className={classnames(
-              "bg-red-500  text-red-200 text-sm font-light px-2 py-1 text-center rounded-full absolute top-0 -translate-y-2/4 right-0 translate-x-2/4 w-[32px] h-[32px] flex items-center justify-center"
+          <div className=" size-9 border-2 border-zinc-900 bg-white shadow-[2px_2px_0px_#18181b] shrink-0 flex items-center justify-center">
+            <img
+              src={logo}
+              alt={`${company} logo`}
+              className="size-full object-cover"
+            />
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-base text-zinc-900 text-left leading-tight truncate">
+              {company}
+            </h3>
+            {location && (
+              <small className="font-mono text-[11px] text-zinc-600 block">
+                {location}
+              </small>
             )}
-            onClick={() => handleShowMore()}
-          >
-            <span className="pointer-events-none w-fit h-fit flex m-auto">
-              <RxCross2 size={20} />
-            </span>
-          </motion.button>
+          </div>
+        </motion.div>
+
+        {!isModal && (
+          <span className="size-6 shrink-0 flex items-center justify-center border-2 border-zinc-900 bg-white text-zinc-900 group-hover:bg-yellow-300 transition-colors duration-150">
+            <FiArrowUpRight size={14} />
+          </span>
         )}
+      </div>
+
+      <motion.p
+        {...layoutProps}
+        layoutId={shared ? `work-role-${id}` : undefined}
+        transition={cardSpring}
+        className="text-sm font-medium text-zinc-800 leading-snug text-left mt-1"
+      >
+        {role}
+      </motion.p>
+
+      <motion.span
+        {...layoutProps}
+        layoutId={shared ? `work-dates-${id}` : undefined}
+        transition={cardSpring}
+        className="inline-block px-2 py-0.5 bg-white border border-zinc-900 font-mono text-[11px] font-semibold text-zinc-800"
+      >
+        {formatDate(dates.from)} – {formatDate(dates.to)}
+      </motion.span>
+    </>
+  )
+}
+
+const WorkExperienceGridCard = ({
+  item,
+  isSelected,
+  isReturning,
+  onSelect,
+  onReturnComplete,
+}: {
+  item: ExperienceItem
+  isSelected: boolean
+  isReturning: boolean
+  onSelect: (id: string) => void
+  onReturnComplete: () => void
+}) => {
+  return (
+    <div
+      className={`h-full work-experience-item ${
+        isReturning ? "relative z-20" : "relative z-1"
+      }`}
+    >
+      {isSelected ? (
+        <div
+          aria-hidden="true"
+          className="invisible pointer-events-none flex flex-col gap-2 items-start justify-between p-4 w-full h-full border-2 border-zinc-900 bg-[#FAF9F5]"
+        >
+          <CardHeaderContent {...item} shared={false} />
+        </div>
+      ) : (
+        <motion.div
+          layoutId={`work-card-${item.id}`}
+          transition={cardSpring}
+          whileHover={{ x: -2, y: -2 }}
+          whileTap={{ x: 1, y: 1 }}
+          onClick={() => onSelect(item.id)}
+          onLayoutAnimationComplete={() => {
+            if (isReturning) onReturnComplete()
+          }}
+          className="group cursor-pointer flex flex-col gap-2 items-start justify-between p-4 w-full h-full border-2 border-zinc-900 bg-[#FAF9F5] hover:bg-yellow-50 shadow-[3px_3px_0px_#18181b] hover:shadow-[5px_5px_0px_#18181b] transition-[box-shadow,background-color] duration-150"
+        >
+          <CardHeaderContent {...item} />
+        </motion.div>
+      )}
+    </div>
+  )
+}
+
+const WorkExperienceModal = ({
+  item,
+  onClose,
+}: {
+  item: ExperienceItem
+  onClose: () => void
+}) => {
+  return (
+    <div className="fixed inset-0 z-modal flex items-center justify-center p-4 pointer-events-none">
+      <motion.div
+        layoutId={`work-card-${item.id}`}
+        transition={cardSpring}
+        className="pointer-events-auto relative w-full max-w-[540px] flex flex-col gap-2.5 items-start justify-start p-6 sm:p-8 border-2 border-zinc-900 bg-[#FAF9F5] shadow-[8px_8px_0px_#18181b] cursor-default"
+      >
+        <CardHeaderContent {...item} isModal />
+
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            transition: { delay: 0.1, duration: 0.22, ease: "easeOut" },
+          }}
+          exit={{
+            opacity: 0,
+            y: 4,
+            transition: { duration: 0.1, ease: "easeIn" },
+          }}
+          className="w-full pt-3 mt-2 border-t-2 border-dashed border-zinc-900 max-h-[55vh] overflow-y-auto"
+        >
+          <div className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-900 mb-2">
+            Key Responsibilities
+          </div>
+          <ul className="space-y-2.5 pb-1">
+            {item.responsibilities.map((text, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -6 }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  transition: {
+                    delay: 0.12 + i * 0.035,
+                    duration: 0.2,
+                    ease: "easeOut",
+                  },
+                }}
+                exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                className="text-zinc-800 text-xs sm:text-sm leading-relaxed max-w-prose flex items-start gap-2"
+              >
+                <span className="inline-flex items-center justify-center size-4 shrink-0 mt-0.5 bg-yellow-300 border border-zinc-900 text-zinc-900">
+                  <FaAngleRight size={9} />
+                </span>
+                <p className="whitespace-pre-line">{text}</p>
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.button
+          aria-label="Exit detail view"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            transition: { delay: 0.12, duration: 0.18, ease: "easeOut" },
+          }}
+          exit={{
+            opacity: 0,
+            scale: 0.8,
+            transition: { duration: 0.1, ease: "easeIn" },
+          }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+          className="cursor-pointer bg-rose-400 hover:bg-rose-500 text-zinc-900 border-2 border-zinc-900 shadow-[2px_2px_0px_#18181b] absolute -top-3.5 -right-3.5 size-9 flex items-center justify-center"
+          onClick={onClose}
+        >
+          <span className="pointer-events-none w-fit h-fit flex m-auto">
+            <RxCross2 size={18} />
+          </span>
+        </motion.button>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -317,84 +382,85 @@ const items = experienceList
 
 const WorkExperienceSection = () => {
   const [selected, setSelected] = useState<null | string>(null)
-  const selectedItem = items.find(
-    (item) => item.id === selected
-  ) as (typeof experienceList)[0]
+  const [returningId, setReturningId] = useState<null | string>(null)
+  const selectedItem = items.find((item) => item.id === selected) ?? null
 
-  const ref = useRef<HTMLDivElement>(null)
-  // const inView = useInView(ref, { amount: 1, once: true })
+  const handleClose = () => {
+    if (selected) setReturningId(selected)
+    setSelected(null)
+  }
 
-  // useEffect(() => {
-  //   if (inView)
-  //     animate(
-  //       ".work-experience-item",
-  //       { y: [10, 0], opacity: [0, 1] },
-  //       { delay: stagger(0.12) }
-  //     )
-  // }, [inView])
+  useEffect(() => {
+    if (!selected) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setReturningId(selected)
+        setSelected(null)
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [selected])
 
   return (
-    <CardContainer
-      transition={{
-        type: "spring",
-        duration: 2,
-        delay: 3,
-      }}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      className={
-        "sm:w-2/4 w-full flex-1 flex-col flex-wrap items-center justify-start max-h-fit min-w-[280px] sm:min-w-[500px] p-0 !pb-6"
-      }
-    >
-      {/* <CardHeader className="mb-3">Work Experience</CardHeader>
-       */}
-
-      <div className="flex w-full">
-        <CardHeader className="m-auto flex items-center justify-center gap-3 rounded-xl w-full text-center mx-auto text-zinc-900 py-8">
-          <span className="text-zinc-900">
-            <FaWrench size={20} />
-          </span>
-          <span className="text-zinc-900 drop-shadow-lg py-2">
-            Work Experience
-          </span>
-        </CardHeader>
-      </div>
-      <div
-        className="flex flex-wrap gap-3 justify-center w-auto max-w-[600px] rounded-xl mb-6"
-        ref={ref}
+    <LayoutGroup>
+      <CardContainer
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="w-full flex-col overflow-hidden"
       >
-        {items
-          .filter((item) => item.id !== selected)
-          .map((item, i) => (
-            <WorkExperienceItem
-              index={i}
-              {...item}
-              className={`work-experience-item`}
-              isOpen={selected === item.id}
-              key={item.id}
-              selectItem={setSelected}
-            />
-          ))}
-      </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 py-3.5 bg-yellow-300 border-b-2 border-zinc-900">
+          <CardHeader className="flex items-center gap-2.5">
+            <FaWrench size={18} className="shrink-0" />
+            <span>Work Experience</span>
+          </CardHeader>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline font-mono text-[11px] font-semibold text-zinc-800">
+              Click any role for details
+            </span>
+            <span className="px-2 py-0.5 bg-white border-2 border-zinc-900 font-mono text-[11px] font-bold">
+              02
+            </span>
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
+            {items.map((item) => (
+              <WorkExperienceGridCard
+                key={item.id}
+                item={item}
+                isSelected={selected === item.id}
+                isReturning={returningId === item.id}
+                onSelect={(id) => {
+                  setReturningId(null)
+                  setSelected(id)
+                }}
+                onReturnComplete={() => setReturningId(null)}
+              />
+            ))}
+          </div>
+        </div>
+      </CardContainer>
 
       <AnimatePresence>
-        {selected && <Overlay onClick={() => setSelected(null)} />}
+        {selectedItem && <Overlay key="overlay" onClick={handleClose} />}
       </AnimatePresence>
 
       <AnimatePresence>
-        {selected && (
-          <WorkExperienceItem
-            index={0}
-            isOpen
-            {...selectedItem}
-            selectItem={setSelected}
+        {selectedItem && (
+          <WorkExperienceModal
+            key={selectedItem.id}
+            item={selectedItem}
+            onClose={handleClose}
           />
         )}
       </AnimatePresence>
-    </CardContainer>
+    </LayoutGroup>
   )
 }
 

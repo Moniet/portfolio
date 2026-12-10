@@ -1,4 +1,5 @@
 import { WithChildren } from "@/types/helpers/WithChildren"
+import classnames from "classnames"
 import React from "react"
 
 const CardHeader = ({
@@ -6,14 +7,14 @@ const CardHeader = ({
   className,
 }: WithChildren<{ className?: string }>) => {
   return (
-    <>
-      <h2
-        className={`font-bold  text-zinc-800 text-center capitalize tracking-wider text-xl font-medium" ${className} [text-shadow:0px_1px_0px_rgba(105,105,105,0.5)] `}
-        style={{ fontKerning: "normal" }}
-      >
-        {children}
-      </h2>
-    </>
+    <h2
+      className={classnames(
+        "font-display font-extrabold text-zinc-900 tracking-tight text-xl sm:text-2xl",
+        className,
+      )}
+    >
+      {children}
+    </h2>
   )
 }
 

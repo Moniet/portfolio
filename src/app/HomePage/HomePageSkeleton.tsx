@@ -1,16 +1,11 @@
 import React, { useEffect, useRef, useState } from "react"
 
 const HomePageSkeleton = () => {
-  const [isMounted, setIsMounted] = useState(false)
   const [remove, setRemove] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
-
-  useEffect(() => {
-    let anim = ref.current?.animate(
+    const anim = ref.current?.animate(
       [
         {
           opacity: 1,
@@ -29,7 +24,7 @@ const HomePageSkeleton = () => {
         setRemove(true)
       }
     }
-  }, [isMounted])
+  }, [])
 
   if (remove) return null
 

@@ -1,17 +1,17 @@
 import { CardContainer, CardHeader } from "@/components/Card"
-import React, { useState } from "react"
-import { motion } from "motion/react"
+import React from "react"
 import Image from "next/image"
-import { BiCodeAlt, BiSolidPaint } from "react-icons/bi"
-import { FaCodeBranch, FaFileImage, FaPaintBrush } from "react-icons/fa"
+import { FaCodeBranch } from "react-icons/fa"
+import { FiArrowUpRight } from "react-icons/fi"
 
 const projects = [
   {
-    banner:
-      "https://pub-bee551b1560648b0a179631450d9adaa.r2.dev/ficus/ficus-og.png",
-    title: "ficus.fm",
-    summary: "An app for infinite lo-fi/ambient music streaming",
-    url: "https://www.ficus.fm",
+    banner: "https://pub-b7c7de69b6d641409d911c7e3fe4734f.r2.dev/roomix.webp",
+    title: "Roomix",
+    summary: "Toddler furniture made to order.",
+    url: "https://www.roomix.com",
+    domain: "roomix.com",
+    role: ["AI Engineer", "Backend Development"],
   },
   {
     banner:
@@ -19,100 +19,148 @@ const projects = [
     title: "InstaApply",
     summary: "Suite of tools making job hunting way easier!",
     url: "https://www.instaapply.co",
+    domain: "instaapply.co",
+    role: ["Founding Engineer", "Full-Stack Development", "SLM fine-tuning"],
   },
   {
     banner: "/blocs.png",
     title: "Blocs Widgets",
     summary: "Notion widgets for habit tracking",
     url: "https://blocs.me",
+    domain: "blocs.me",
+    role: ["UI Design", "Full-Stack Development", "Marketing"],
   },
   {
     banner: "/noise.webp",
     title: "ReactNoise",
     summary: "React lib for noisy textures",
     url: "https://github.com/Moniet/react-noise",
+    domain: "github.com/Moniet/react-noise",
+    role: ["Open Source", "Front-end Development", "React", "Typescript"],
   },
   {
     banner: "/framerlib.png",
     title: "FramerLib",
     summary: "Code Components for Framer",
-    url: "https://framerlib.com",
+    url: "https://framer-components-frontend.vercel.app/",
+    domain: "framerlib.com",
+    role: ["Full-Stack Development", "UI Design", "Open Source"],
   },
   {
     banner: "/phoenix.png",
     title: "Phoenix Medical Systems",
     summary: "Website + Tina CMS for Medical Company",
     url: "https://phoenixmedicalsystems.com",
+    domain: "phoenixmedicalsystems.com",
+    role: ["UI Design", "Front-End Development"],
   },
 ]
 
-type WorkItem = (typeof projects)[0]
+type WorkItemProps = (typeof projects)[0] & { index: number }
 
-const WorkItem = ({ banner, title, summary, url }: WorkItem) => {
+const WorkItem = ({
+  banner,
+  title,
+  summary,
+  url,
+  domain,
+  role,
+  index,
+}: WorkItemProps) => {
   return (
     <a
       href={url}
-      className="w-full mx-auto sticky top-8 left-0 max-w-[600px] neo-brutal-sm"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ top: `${96 + index * 14}px` }}
+      className="group w-full mx-auto sticky left-0 max-w-[640px] border-2 border-zinc-900 bg-white neo-brutal-md overflow-hidden"
     >
-      <div
-        className="flex flex-col border border-zinc-900 overflow-hidden bg-zinc-100 hover:border-zinc-400 "
-        style={{ transition: "border-color 0.3s ease" }}
-      >
-        <div className="p-4">
-          <div className="overflow-hidden w-full h-auto sm:h-[250px] border border-zinc-900 -mb-[1px]">
-            <Image
-              alt={`Visual for ${title} project : ${summary}`}
-              width={1920}
-              height={1080}
-              className="w-full h-auto object-covers "
-              src={banner}
-            />
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#FAF9F5] border-b-2 border-zinc-900">
+        <div className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-full bg-rose-400 border border-zinc-900" />
+          <span className="size-2.5 rounded-full bg-yellow-300 border border-zinc-900" />
+          <span className="size-2.5 rounded-full bg-emerald-400 border border-zinc-900" />
+        </div>
+        <span className="font-mono text-[11px] font-semibold text-zinc-700 truncate">
+          {domain}
+        </span>
+        <span className="font-mono text-[11px] font-bold text-zinc-900">
+          0{index + 1}
+        </span>
+      </div>
+
+      <div className="p-3 sm:p-4 bg-white">
+        <div className="overflow-hidden w-full aspect-[16/9] border-2 border-zinc-900 bg-zinc-100">
+          <Image
+            alt={`Visual for ${title} project: ${summary}`}
+            width={1920}
+            height={1080}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            src={banner}
+          />
+        </div>
+      </div>
+
+      <div className="bg-[#FAF9F5] border-t-2 border-zinc-900">
+        <div className="flex items-center justify-between gap-4 px-4 py-3.5">
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-base sm:text-lg text-zinc-900 leading-tight">
+              {title}
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-700 mt-1">{summary}</p>
           </div>
+          <span className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 bg-white group-hover:bg-emerald-300 border-2 border-zinc-900 shadow-[2px_2px_0px_#18181b] font-mono text-xs font-bold text-zinc-900 transition-colors duration-150">
+            Visit
+            <FiArrowUpRight size={14} />
+          </span>
         </div>
-        <div className="flex flex-col pl-5 pb-4">
-          <p className="text-zinc-900 text-sm tracking-wider">{title}</p>
-          <p className="text-xs text-zinc-900 tracking-wide">{summary}</p>
-        </div>
+
+        {role.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 border-t border-dashed border-zinc-400 bg-white/70 font-mono text-[11px] font-medium text-zinc-700">
+            {role.map((item, i) => (
+              <React.Fragment key={item}>
+                {i > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="text-emerald-600 text-[8px] leading-none select-none"
+                  >
+                    ◆
+                  </span>
+                )}
+                <span>{item}</span>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
       </div>
     </a>
   )
 }
 
 const MyWorkSection = () => {
-  const [selectedItem, setSelectedItem] = useState<null | WorkItem>(null)
-
   return (
     <CardContainer
-      layout
-      className="flex-col flex-1 flex-wrap min-w-[300px] sm:min-w-[500px]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { delay: 3.2, duration: 1 } }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className="w-full flex-col"
     >
-      <motion.div
-        className="flex w-full py-8 mx-auto mb-5 px-5 max-w-[500px]"
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: { duration: 1, delay: 0.5 },
-          filter: "blur(0px)",
-        }}
-        initial={{ y: 20, opacity: 0, filter: "blur(10px)" }}
-      >
-        <CardHeader className="m-auto flex items-center max-w-[500px] justify-center gap-3 text-center mx-auto text-zinc-900  font-medium w-full">
-          <span className="text-zinc-900">
-            <FaCodeBranch size={20} />
-          </span>
-          <span className="text-zinc-900 drop-shadow-lg">Notable Projects</span>
+      <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-emerald-300 border-b-2 border-zinc-900">
+        <CardHeader className="flex items-center gap-2.5">
+          <FaCodeBranch size={18} className="shrink-0" />
+          <span>Notable Projects</span>
         </CardHeader>
-      </motion.div>
-      <motion.div
-        className="flex-1 flex flex-col place-items-center gap-4 mb-10"
-        layout
-      >
+        <span className="px-2 py-0.5 bg-white border-2 border-zinc-900 font-mono text-[11px] font-bold">
+          03
+        </span>
+      </div>
+
+      <div className="flex flex-col items-center gap-6 p-5 sm:p-8 pb-12">
         {projects.map((item, i) => (
-          <WorkItem key={i} {...item} />
+          <WorkItem key={item.title} index={i} {...item} />
         ))}
-      </motion.div>
+      </div>
     </CardContainer>
   )
 }

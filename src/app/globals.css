@@ -1,45 +1,76 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+@theme inline {
+  --font-sans: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-karla), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #18181b;
   }
 }
 
-b {
-  @apply font-semibold;
+@utility z-nav {
+  z-index: 100000;
 }
 
-/* body {
-  background: rgb(253 242 248);
-} */
+@utility z-modal {
+  z-index: 100001;
+}
 
-/* .bg-grad {
-  background-image: linear-gradient(45deg, rgb(253, 247, 230) 4px, #fff 4px);
-  background-size: 10px 15px;
-} */
+@utility z-cursor {
+  z-index: 10000000;
+}
+
+:root {
+  --ink: #18181b;
+  --paper: #ffffff;
+  --paper-warm: #faf9f5;
+  --canvas: #eff4ff;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+b {
+  @apply font-bold;
+}
+
+.neo-brutal-card {
+  box-shadow: 6px 6px 0px #18181b;
+}
 
 .neo-brutal-sm {
-  box-shadow: 2px 2px 0px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 3px 3px 0px #18181b;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease,
+    background-color 0.15s ease;
 }
 .neo-brutal-sm:hover {
-  box-shadow: 3px 3px 0px;
+  box-shadow: 5px 5px 0px #18181b;
   transform: translate(-2px, -2px);
 }
+.neo-brutal-sm:active {
+  box-shadow: 1px 1px 0px #18181b;
+  transform: translate(2px, 2px);
+}
+
 .neo-brutal-md {
-  box-shadow: 5px 5px 0px;
+  box-shadow: 5px 5px 0px #18181b;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 .neo-brutal-md:hover {
-  box-shadow: 7px 7px 0px;
+  box-shadow: 7px 7px 0px #18181b;
+  transform: translate(-2px, -2px);
 }

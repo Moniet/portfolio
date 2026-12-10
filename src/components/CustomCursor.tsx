@@ -1,38 +1,53 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { motion, useMotionValue } from "motion/react"
+import { motion, useMotionValue, useSpring } from "motion/react"
 
-const useMousePosition = () => {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const [isHovering, setIsHovering] = React.useState("")
+const INTERACTIVE_SELECTOR =
+  "a, button, [role='button'], input, textarea, select, .work-experience-item"
+
+const useCursorState = () => {
+  const mouseX = useMotionValue(-100)
+  const mouseY = useMotionValue(-100)
+  const [isVisible, setIsVisible] = React.useState(false)
+  const [isHovering, setIsHovering] = React.useState(false)
+  const [isPressed, setIsPressed] = React.useState(false)
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
+      setIsVisible(true)
 
-      const t = (e.target as HTMLDivElement).nodeName
-
-      if (["A", "BUTTON", "IMG"].includes(t)) {
-        setIsHovering(t)
-      } else if (isHovering) {
-        setIsHovering("")
-      }
+      const target = e.target as Element | null
+      const interactive = Boolean(target?.closest(INTERACTIVE_SELECTOR))
+      setIsHovering((prev) => (prev === interactive ? prev : interactive))
     }
 
-    window.addEventListener("mousemove", handleMouseMove)
+    const handleMouseDown = () => setIsPressed(true)
+    const handleMouseUp = () => setIsPressed(false)
+    const handleMouseLeave = () => {
+      setIsVisible(false)
+      setIsHovering(false)
+      setIsPressed(false)
+    }
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
+    window.addEventListener("mousedown", handleMouseDown)
+    window.addEventListener("mouseup", handleMouseUp)
+    document.addEventListener("mouseleave", handleMouseLeave)
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove)
+      window.removeEventListener("mousedown", handleMouseDown)
+      window.removeEventListener("mouseup", handleMouseUp)
+      document.removeEventListener("mouseleave", handleMouseLeave)
     }
-  }, [isHovering])
+  }, [mouseX, mouseY])
 
-  return [mouseX, mouseY, isHovering]
+  return { mouseX, mouseY, isVisible, isHovering, isPressed }
 }
 
 type Props = {
-  delay: number
   hideDefaultCursor: boolean
   size: number
   hoverScale: number
@@ -41,77 +56,92 @@ type Props = {
   opacity: number
   opacityOnHover: number
   borderWidth: number
-  text?: string
+}
+
+const emptySubscribe = () => () => {}
+
+const positionSpring = {
+  stiffness: 420,
+  damping: 32,
+  mass: 0.45,
+}
+
+const scaleSpring = {
+  type: "spring" as const,
+  stiffness: 340,
+  damping: 26,
+  mass: 0.6,
 }
 
 const CircleCursor = ({
-  delay = 0.3,
-  size = 25,
+  size = 22,
   opacity = 1,
-  opacityOnHover = 0.5,
+  opacityOnHover = 0.65,
   borderColor = "transparent",
   borderWidth = 0,
-  hoverScale = 3,
-  bgColor = "deepskyblue",
+  hoverScale = 2.4,
+  bgColor = "rgba(99, 102, 241, 1)",
   hideDefaultCursor = false,
 }: Partial<Props>) => {
-  const [mouseX, mouseY, isHovering] = useMousePosition()
-  const [cont, setCont] = React.useState<HTMLDivElement>()
-  const isServer = !!globalThis.window
+  const { mouseX, mouseY, isVisible, isHovering, isPressed } = useCursorState()
+  const smoothX = useSpring(mouseX, positionSpring)
+  const smoothY = useSpring(mouseY, positionSpring)
+  const isClient = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
 
   React.useEffect(() => {
-    const container = document.createElement("div")
-    container.setAttribute("data-type", "fc-cursor")
-    document.body.appendChild(container)
-    setCont(container)
+    if (!hideDefaultCursor) return
 
-    if (hideDefaultCursor) {
-      document.body.style.cursor = "none"
-    }
-
+    document.body.style.cursor = "none"
     return () => {
-      document.body.removeChild(container)
+      document.body.style.cursor = ""
     }
-  }, [isServer])
+  }, [hideDefaultCursor])
 
-  if (!cont) return null
+  if (!isClient) return null
+
+  const targetScale = isPressed
+    ? isHovering
+      ? hoverScale * 0.85
+      : 0.82
+    : isHovering
+      ? hoverScale
+      : 1
 
   return createPortal(
-    <>
+    <div data-type="fc-cursor" className="max-lg:hidden">
       <motion.div
-        className="fixed top-0 left-0 z-cursor pointer-events-none w-fit h-fit min-w-[20px] min-h-[20px] origin-center ease-out max-lg:hidden"
-        style={
-          {
-            // filter: "subtract(100%)",
-            x: mouseX,
-            y: mouseY,
-            scale: isHovering ? hoverScale : 1,
-            transitionDuration: `${delay}s`,
-            transformOrigin: "0px 0px",
-            opacity: isHovering ? opacityOnHover : opacity,
-          } as any
-        }
+        className="fixed top-0 left-0  z-cursor pointer-events-none will-change-transform"
+        style={{
+          x: smoothX,
+          y: smoothY,
+        }}
       >
-        <div className="w-max h-max -translate-x-2/4 -translate-y-2/4 pointer-events-none">
-          <motion.div
-            className="pointer-events-none rounded-full backdrop-invert"
-            style={
-              {
-                x: 0,
-                y: 0, //
-                "--color": bgColor,
-                width: size + "px",
-                height: size + "px",
-                "border-color": borderColor,
-                "border-width": borderWidth + "px",
-                backgroundColor: bgColor,
-              } as any
-            }
-          />
-        </div>
+        <motion.div
+          className="pointer-events-none rounded-full will-change-transform backdrop-invert"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{
+            scale: isVisible ? targetScale : 0,
+            opacity: !isVisible ? 0 : isHovering ? opacityOnHover : opacity,
+          }}
+          transition={scaleSpring}
+          style={{
+            width: size,
+            height: size,
+            marginLeft: -size / 2,
+            marginTop: -size / 2,
+            backgroundColor: bgColor,
+            borderStyle: borderWidth > 0 ? "solid" : "none",
+            borderColor,
+            borderWidth,
+          }}
+        />
       </motion.div>
-    </>,
-    cont
+    </div>,
+    document.body,
   )
 }
 

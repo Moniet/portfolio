@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useState } from "react"
+import { Fragment, type JSX, useEffect, useState } from "react"
 import ParallaxItem from "./HomePage/ParallaxItem"
 import { random } from "lodash"
 
@@ -99,9 +99,9 @@ const accentElements = {
           width="102.156"
           height="102.204"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -184,56 +184,52 @@ const accentKeys = Object.keys(accentElements)
 
 const Memphis = () => {
   const [components, setComponents] = useState<JSX.Element[]>([])
-  const [mounted, setIsMounted] = useState(false)
   const [maxHeight, setMaxHeight] = useState("0px")
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
+    const frameId = requestAnimationFrame(() => {
+      const mainEl = document.querySelector("main")
+      if (!mainEl) return
 
-  useEffect(() => {
-    const allComponents = []
-    const getSize = () => {
-      const isMobile = window.innerWidth <= 640
-      const size = Math.max(random() * (isMobile ? 40 : 60), isMobile ? 20 : 30)
-      return { width: size + "px", height: size + "px" }
-    }
+      const allComponents: JSX.Element[] = []
+      const getSize = () => {
+        const isMobile = window.innerWidth <= 640
+        const size = Math.max(
+          random() * (isMobile ? 40 : 60),
+          isMobile ? 20 : 30,
+        )
+        return { width: size + "px", height: size + "px" }
+      }
 
-    const getWithRotate = () => random() > 0.7
-    const sideTuple = ["left", "right"] as const
-    const getSideOffsetVariance = () => (random() > 0.5 ? -1 : 1)
+      const getWithRotate = () => random() > 0.7
+      const getSideOffsetVariance = () => (random() > 0.5 ? -1 : 1)
 
-    const getMainElement = () => {
-      const index = Math.min(
-        Math.round(Math.random() * mainKeys.length),
-        mainKeys.length - 1,
-      ) as keyof typeof mainKeys
-      return mainElements[mainKeys[index] as keyof typeof mainElements]
-    }
+      const getMainElement = () => {
+        const index = Math.min(
+          Math.round(Math.random() * mainKeys.length),
+          mainKeys.length - 1,
+        ) as keyof typeof mainKeys
+        return mainElements[mainKeys[index] as keyof typeof mainElements]
+      }
 
-    const getAccentElement = () => {
-      const index = Math.min(
-        Math.round(Math.random() * accentKeys.length),
-        accentKeys.length - 1,
-      ) as keyof typeof accentKeys
-      return accentElements[accentKeys[index] as keyof typeof accentElements]
-    }
+      const getAccentElement = () => {
+        const index = Math.min(
+          Math.round(Math.random() * accentKeys.length),
+          accentKeys.length - 1,
+        ) as keyof typeof accentKeys
+        return accentElements[accentKeys[index] as keyof typeof accentElements]
+      }
 
-    const getOffsetX = () => {}
-    const getOffsetY = () => {}
+      const getColor = () =>
+        [
+          "text-sky-500",
+          "text-pink-500",
+          "text-yellow-500",
+          "text-violet-500",
+        ].at(Math.round(Math.random() * 4))
 
-    const getColor = () =>
-      [
-        "text-sky-500",
-        "text-pink-500",
-        "text-yellow-500",
-        "text-violet-500",
-      ].at(Math.round(Math.random() * 4))
-
-    const frequency = 20
-    if (mounted) {
-      const windowHeight =
-        document.querySelector("main")!.getBoundingClientRect().height - 1000
+      const frequency = 20
+      const windowHeight = mainEl.getBoundingClientRect().height - 1000
 
       setMaxHeight(windowHeight + "px")
 
@@ -246,13 +242,12 @@ const Memphis = () => {
           getMainElement(),
           getAccentElement(),
           getAccentElement(),
-          // getAccentElement(),
         ]
 
         allComponents.push(
           <Fragment key={i}>
             <ParallaxItem
-              key={Math.random()}
+              key={`${i}-1`}
               className={`${getColor()}`}
               style={{
                 top: `${top + getSideOffsetVariance()}px`,
@@ -264,7 +259,7 @@ const Memphis = () => {
               <Comp1 />
             </ParallaxItem>
             <ParallaxItem
-              key={Math.random()}
+              key={`${i}-2`}
               className={`${getColor()}`}
               style={{
                 top: `${top + 50 + getSideOffsetVariance()}px`,
@@ -276,7 +271,7 @@ const Memphis = () => {
               <Comp2 />
             </ParallaxItem>
             <ParallaxItem
-              key={Math.random()}
+              key={`${i}-3`}
               className={`${getColor()}`}
               style={{
                 top: `${top + 100 + getSideOffsetVariance()}px`,
@@ -290,16 +285,18 @@ const Memphis = () => {
           </Fragment>,
         )
       }
-    }
-    setComponents(allComponents)
+
+      setComponents(allComponents)
+    })
+
     return () => {
-      setComponents([])
+      cancelAnimationFrame(frameId)
     }
-  }, [mounted])
+  }, [])
 
   return (
     <div
-      className="absolute top-0 left-0 w-full max-w-screen overflow-hidden min-h-full min-w-screen pointer-events-none "
+      className="absolute top-0 left-0 -z-10 w-full max-w-screen overflow-hidden min-h-full min-w-screen pointer-events-none"
       style={{ maxHeight: maxHeight, height: maxHeight }}
     >
       {components}
