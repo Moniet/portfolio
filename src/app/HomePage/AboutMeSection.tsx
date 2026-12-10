@@ -8,6 +8,8 @@ import { BiLogoReact, BiLogoTypescript, BiSolidPhoneCall } from "react-icons/bi"
 import classnames from "classnames"
 import Image from "next/image"
 import { FaArrowCircleDown } from "react-icons/fa"
+import { getCalApi } from "@calcom/embed-react"
+import { useEffect } from "react"
 
 const Avatar = () => {
   return (
@@ -49,6 +51,13 @@ const InlineTech = ({
 )
 
 const AboutMeSection = () => {
+  useEffect(() => {
+    ;(async function () {
+      const cal = await getCalApi({ namespace: "30min" })
+      cal("ui", { hideEventTypeDetails: false, layout: "month_view" })
+    })()
+  }, [])
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 14 }}
@@ -108,14 +117,16 @@ const AboutMeSection = () => {
             <FaArrowCircleDown size={14} className="pointer-events-none" />
             Resume
           </a>
-          <a
-            href={`mailto:hello@moniet.dev?subject='We are looking to hire you'&body='Hi Moniet,We would love to hire you for our project. It is an {mvp/landing page/etc.} and expected timeline is about {X}weeks. We would be delighted to continue the discussion and see how you can help with our vision. Best,{Your Name}`}
-            aria-label="Hire Me via Email"
+          <button
+            // href={`mailto:hello@moniet.dev?subject='We are looking to hire you'&body='Hi Moniet,We would love to hire you for our project. It is an {mvp/landing page/etc.} and expected timeline is about {X}weeks. We would be delighted to continue the discussion and see how you can help with our vision. Best,{Your Name}`}
+            data-cal-namespace="30min"
+            data-cal-link="moniet/30min"
+            aria-label="Hire Me. Book a call now."
             className="px-5 py-2.5 font-display font-bold text-sm text-zinc-900 bg-yellow-300 hover:bg-yellow-400 flex items-center justify-center gap-2 border-2 border-zinc-900 neo-brutal-sm"
           >
             <BiSolidPhoneCall size={14} className="pointer-events-none" />
             Hire Me
-          </a>
+          </button>
         </div>
       </CardContainer>
     </motion.section>
