@@ -99,10 +99,18 @@ const AboutMeSection = () => {
                 label="TypeScript"
                 className="text-blue-600"
               />{" "}
-              development. Building AI-based MVPs for clients, I&#39;ve gained
-              expertise in complex <b>agent orchestration</b> and{" "}
-              <b>model fine-tuning</b>. Taking on product-facing roles, I&#39;m
-              a stickler for performance and user experience.
+              development. As the founder{" "}
+              <a
+                href="https://designpop.site"
+                target="_blank"
+                className="text-pink-600 font-bold"
+              >
+                @DesignPop,
+              </a>{" "}
+              I&#39;ve gained an expertise in <b>AI engineering</b> and{" "}
+              <b>model fine-tuning</b> while building MVPs for clients. Taking
+              on product-facing roles, I&#39;m a stickler for performance,
+              design and user experience.
             </Paragraph>
           </div>
         </div>
