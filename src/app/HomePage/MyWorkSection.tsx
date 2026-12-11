@@ -72,8 +72,8 @@ const WorkItem = ({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      style={{ top: `${96 + index * 14}px` }}
-      className="group w-full mx-auto sticky left-0 max-w-[640px] border-2 border-zinc-900 bg-white neo-brutal-md overflow-hidden"
+      style={{ "--card-index": index } as React.CSSProperties}
+      className="group w-full mx-auto sticky left-0 top-[calc(148px_+_var(--card-index)_*_14px)] sm:top-[calc(120px_+_var(--card-index)_*_14px)] max-w-[640px] border-2 border-zinc-900 bg-white neo-brutal-md overflow-hidden"
     >
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#FAF9F5] border-b-2 border-zinc-900">
         <div className="flex items-center gap-1.5">
@@ -156,7 +156,7 @@ const MyWorkSection = () => {
         </span>
       </div>
 
-      <div className="flex flex-col items-center gap-6 p-5 sm:p-8 pb-12">
+      <div className="flex flex-col items-center gap-6 p-5 pt-5 sm:p-8 pb-15">
         {projects.map((item, i) => (
           <WorkItem key={item.title} index={i} {...item} />
         ))}

@@ -63,7 +63,7 @@ const NavIconLink = ({
 
 const Nav = () => {
   return (
-    <header className="sticky top-3 z-nav px-4 pt-4">
+    <header className="sticky top-0 sm:top-3 z-nav px-4 pt-4">
       <nav className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white border-2 border-zinc-900 shadow-[4px_4px_0px_#18181b] px-4 sm:px-5 py-3">
         <div className="flex items-center gap-3">
           <h1 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-zinc-900">

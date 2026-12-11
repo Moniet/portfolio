@@ -8,7 +8,7 @@ const testimonials = [
     quote:
       "Moniet was extremely fast with learning and delivering software on the Gavel team. As a startup we worked on several features, tech stacks, and verticals. Our stack included Wordpress, Next.js, React, and React Native apps to mention a few; Moniet was able to pick up the tech and deliver high quality results in a matter of weeks. We would love to work with him again!",
     name: "Florian Braeuer",
-    role: "CTO of Gavel GmbH (YCombinatorlet 21)",
+    role: "CTO of Gavel GmbH (YCombinator 21)",
     avatar: "/florian.jpeg",
   },
   {
