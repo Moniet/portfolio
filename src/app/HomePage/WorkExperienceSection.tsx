@@ -32,7 +32,7 @@ const experienceList = [
     company: "InstaApply",
     logo: "/instaapply-logo.png",
     dates: {
-      from: "2023-11-01",
+      from: "2023-09-01",
       to: "2024-11-01",
     },
     responsibilities: [
@@ -66,7 +66,7 @@ const experienceList = [
     company: "Comatch",
     logo: "/comatch.jpeg",
     dates: {
-      from: "2021-11-01",
+      from: "2021-10-01",
       to: "2023-02-01",
     },
     responsibilities: [
@@ -101,7 +101,7 @@ const experienceList = [
     logo: "/agara.jpeg",
     dates: {
       from: "2020-03-01",
-      to: "2021-01-01",
+      to: "2020-12-01",
     },
     responsibilities: [
       "Ownership of data-viz dashboard which helped customers understand how our AI was resolving customer-care issues",
@@ -117,8 +117,8 @@ const experienceList = [
     company: "Sugoi Labs",
     logo: "/sugoi.jpeg",
     dates: {
-      from: "2023-11-01",
-      to: "Present",
+      from: "2019-10-01",
+      to: "2020-03-01",
     },
     responsibilities: [
       "Developed & Designed Full-Stack JavaScript + React Native apps for customers; delivered client MVPs in 1 month",
@@ -134,8 +134,8 @@ const experienceList = [
     company: "Chingu Labs",
     logo: "/chingu.jpeg",
     dates: {
-      from: "2020-08-01",
-      to: "2020-11-01",
+      from: "2019-08-01",
+      to: "2019-10-01",
     },
     responsibilities: [
       "Developed & Designed Full-Stack JavaScript + React Native apps for customers; delivered client MVPs in 1 month",
