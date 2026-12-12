@@ -117,7 +117,7 @@ const AboutMeSection = () => {
 
         <div className="flex flex-wrap gap-3 justify-center mt-6 pt-5 border-t-2 border-dashed border-zinc-300">
           <a
-            href="/moniet-software-engineering-cv.pdf"
+            href="https://pub-b7c7de69b6d641409d911c7e3fe4734f.r2.dev/moniet-software-engineering-cv.pdf"
             aria-label="Download Resume"
             download
             className="px-5 py-2.5 font-display font-bold text-sm text-zinc-900 bg-sky-300 hover:bg-sky-400 flex items-center justify-center gap-2 border-2 border-zinc-900 neo-brutal-sm"
